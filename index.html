@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SIMRS | Pendaftaran Rawat Jalan</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-icon">✚</span><div><strong>SIMRS</strong><small>Demo Pendaftaran</small></div></div>
+    <nav>
+      <a class="active" href="#dashboard">▦ Dashboard</a>
+      <a href="#form-pasien">＋ Input Pasien</a>
+      <a href="#data-pasien">☷ Data Pasien</a>
+    </nav>
+    <div class="side-note">Aplikasi demonstrasi<br>Data dummy saja</div>
+  </aside>
+
+  <main class="main-content">
+    <header class="topbar">
+      <div><p class="eyebrow">SISTEM INFORMASI RUMAH SAKIT</p><h1>Pendaftaran Rawat Jalan</h1><p class="sub">Kelola data pendaftaran pasien dengan mudah.</p></div>
+      <div class="profile"><span class="avatar">A</span><div><strong>Administrator</strong><small>Petugas pendaftaran</small></div></div>
+    </header>
+
+    <section id="dashboard" class="stats">
+      <article class="stat-card"><div class="stat-icon blue">♙</div><div><p>Total data pasien</p><strong id="totalPasien">0</strong><small>Data di sesi ini</small></div></article>
+      <article class="stat-card"><div class="stat-icon green">✓</div><div><p>Terdaftar</p><strong id="pasienTerdaftar">0</strong><small>Berhasil dimasukkan</small></div></article>
+      <article class="stat-card"><div class="stat-icon violet">▤</div><div><p>Poli tersedia</p><strong>5</strong><small>Tujuan rawat jalan</small></div></article>
+    </section>
+
+    <section id="form-pasien" class="panel">
+      <div class="section-heading"><div><span class="section-label">FORMULIR</span><h2>Input Data Pasien</h2><p>Lengkapi data berikut untuk menambahkan pasien ke daftar.</p></div><span class="pill">● Pendaftaran baru</span></div>
+      <form id="formPasien">
+        <div class="form-grid">
+          <div class="form-group"><label for="noRM">Nomor Rekam Medis <span>*</span></label><input id="noRM" type="text" placeholder="Contoh: RM-001" required></div>
+          <div class="form-group"><label for="nama">Nama Pasien <span>*</span></label><input id="nama" type="text" placeholder="Masukkan nama pasien" required></div>
+          <div class="form-group"><label for="tanggalLahir">Tanggal Lahir <span>*</span></label><input id="tanggalLahir" type="date" required></div>
+          <div class="form-group"><label for="jenisKelamin">Jenis Kelamin <span>*</span></label><select id="jenisKelamin" required><option value="">Pilih jenis kelamin</option><option>Laki-laki</option><option>Perempuan</option></select></div>
+          <div class="form-group"><label for="alamat">Alamat <span>*</span></label><input id="alamat" type="text" placeholder="Masukkan alamat (dummy)" required></div>
+          <div class="form-group"><label for="poli">Poli Tujuan <span>*</span></label><select id="poli" required><option value="">Pilih poli tujuan</option><option>Poli Umum</option><option>Poli Gigi</option><option>Poli Anak</option><option>Poli Penyakit Dalam</option><option>Poli Bedah</option></select></div>
+        </div>
+        <div class="form-actions"><button class="btn-secondary" type="reset">Reset Form</button><button class="btn-primary" type="submit">＋ Simpan Data Pasien</button></div>
+      </form>
+    </section>
+
+    <section id="data-pasien" class="panel">
+      <div class="section-heading table-heading"><div><span class="section-label">DAFTAR</span><h2>Data Pasien</h2><p>Data yang ditambahkan akan muncul di tabel berikut.</p></div><input id="searchPasien" class="search" type="search" placeholder="⌕ Cari nama atau No. RM..."></div>
+      <div class="table-container"><table><thead><tr><th>No.</th><th>No. RM</th><th>Nama Pasien</th><th>Tanggal Lahir</th><th>Jenis Kelamin</th><th>Poli</th><th>Aksi</th></tr></thead><tbody id="tabelPasien"></tbody></table></div>
+      <p id="pesanKosong" class="empty">Belum ada data. Silakan tambahkan melalui formulir di atas.</p>
+    </section>
+    <footer>SIMRS Demo • HTML, CSS & JavaScript • Gunakan data simulasi, bukan data pasien asli.</footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
